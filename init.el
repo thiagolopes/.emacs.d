@@ -59,6 +59,7 @@
    diff-hl
    diminish
    dumb-jump
+   dim-line-numbers
    eglot
    elfeed
    embark
@@ -326,6 +327,7 @@
 (add-hook 'hledger-mode-hook (lambda () (whitespace-mode)))
 
 (add-hook 'compilation-filter-hook 'ansi-color-compilation-filter)
+(add-hook 'display-line-numbers-mode-hook 'dim-line-numbers-mode)
 
 ;; (add-hook 'completion-at-point-functions #'cape-keyword)
 ;; (add-hook 'completion-at-point-functions #'cape-abbrev)
@@ -465,7 +467,7 @@
  global-visual-line-mode        nil ;; wraps words long lines
  global-xref-mouse-mode         t
  icomplete-prospects-height     1
- icomplete-separator            (propertize " | " 'face '('bold :foreground "blue4"))
+ icomplete-separator            (propertize " | " 'face `('bold :foreground ,(face-foreground 'font-lock-string-face)))
  icomplete-tidy-shadowed-file-names t
  indent-tabs-mode               nil
  indicate-empty-lines           t
@@ -478,7 +480,7 @@
  project-mode-line              t
  recentf-mode                   t
  repeat-mode                    t
- require-final-newline t
+ require-final-newline          t
  save-place-mode                t
  savehist-mode                  t
  scroll-bar-mode                'right ;; i like it
@@ -521,6 +523,7 @@
   (message "[config] scroll bar enabled and configured")
   (set-window-scroll-bars (minibuffer-window) nil nil nil nil 1))
 
+;; NOTE: custom.el is not versioned.
 (setq-default custom-file (concat user-emacs-directory "custom.el"))
 (when (file-exists-p custom-file) (load-file custom-file))
 
